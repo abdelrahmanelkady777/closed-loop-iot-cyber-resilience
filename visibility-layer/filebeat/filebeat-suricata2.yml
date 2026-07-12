@@ -1,0 +1,16 @@
+# Sanitized final configuration for the core/protected-side Suricata sensor.
+# The Suricata module definition is stored in suricata-module.yml.
+filebeat.config.modules:
+  path: ${path.config}/modules.d/*.yml
+  reload.enabled: false
+
+processors:
+  - add_fields:
+      target: observer
+      fields:
+        name: suricata2
+        type: ids
+        ingress_zone: core-protected
+
+output.logstash:
+  hosts: ["192.168.193.157:5045"]

@@ -1,0 +1,37 @@
+# Source-backed Suricata fragment for both inline IDS nodes.
+# Merge these sections into the distribution suricata.yaml and change interface
+# names if the EVE-NG Linux image does not expose ens4/ens5.
+
+vars:
+  address-groups:
+    HOME_NET: "[192.168.1.0/24,192.168.193.0/24,192.168.195.0/24,10.0.0.0/24,10.0.1.0/24,10.0.3.0/24,10.0.5.0/24,10.0.6.0/24,10.0.7.0/24,10.0.8.0/24,10.0.10.0/24,172.16.0.0/12]"
+    EXTERNAL_NET: "!$HOME_NET"
+
+default-rule-path: /var/lib/suricata/rules
+rule-files:
+  - suricata.rules
+  - local.rules
+
+af-packet:
+  - interface: ens4
+    threads: auto
+    cluster-id: 99
+    cluster-type: cluster_flow
+    defrag: yes
+  - interface: ens5
+    threads: auto
+    cluster-id: 100
+    cluster-type: cluster_flow
+    defrag: yes
+
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: /var/log/suricata/eve.json
+      types:
+        - alert
+        - dns
+        - http
+        - tls
+        - flow

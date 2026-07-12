@@ -1,0 +1,29 @@
+name: vulnerable-iot-node
+
+services:
+  web-server-1:
+    image: bookworm-lab
+    container_name: web_server_1
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    ports:
+      - "8080:80"
+      - "8443:443"
+      - "1886:1883"
+      - "2224:22"
+      - "2121:21"
+      - "2323:23"
+      - "3307:3306"
+      - "8554:8554"
+      - "554:554"
+      - "6379:6379"
+      - "161:161/udp"
+      - "1900:1900/udp"
+      - "9993:9993/udp"
+    restart: unless-stopped
+
+# This is a source-faithful Compose translation of the documented docker run
+# invocation. The pre-provisioned bookworm-lab image is an input; its Dockerfile
+# was not present in the supplied implementation bundle.

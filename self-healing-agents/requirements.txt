@@ -1,0 +1,2 @@
+# Runtime dependency used by cve_cache_engine.py for bounded NVD requests.
+requests>=2.28,<3

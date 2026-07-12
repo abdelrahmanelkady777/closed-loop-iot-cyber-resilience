@@ -1,0 +1,26 @@
+{
+  "trusted_parents": [
+    "systemd", "init", "cron", "crond", "sshd", "su", "sudo", "login",
+    "bash", "sh", "python3", "python", "supervisord", "kthreadd",
+    "kworker", "ksoftirqd", "migration", "rcu_sched", "watchdog"
+  ],
+  "trusted_paths": [
+    "/usr/bin/", "/usr/sbin/", "/usr/lib/", "/usr/local/bin/",
+    "/usr/local/sbin/", "/bin/", "/sbin/", "/lib/",
+    "/opt/self_healing/", "/opt/iot/"
+  ],
+  "suspicious_paths": [
+    "/tmp/", "/dev/shm/", "/var/tmp/", "/run/shm/", "/proc/"
+  ],
+  "malicious_patterns": [
+    "nc\\b", "ncat\\b", "netcat\\b", "bash\\s+-i", "sh\\s+-i",
+    "/bin/bash\\s+-i", "/bin/sh\\s+-i", "mkfifo.*bash", "mkfifo.*sh",
+    "curl.*\\|.*sh", "wget.*\\|.*sh", "curl.*\\|.*bash", "wget.*\\|.*bash",
+    "\\bsocat\\b", "\\btelnet\\b", "\\bnmap\\b", "\\bmasscan\\b",
+    "\\bhydra\\b", "\\bmedusa\\b", "\\bmetasploit\\b", "\\bmsfconsole\\b",
+    "\\bcobalt\\b", "\\bempire\\b", "\\bxmrig\\b", "\\bminerd\\b",
+    "\\bcpuminer\\b", "\\bccminer\\b", "\\bethminer\\b", "stratum\\+tcp",
+    "mining\\.pool", "\\bchmod.*\\+x.*(/tmp|/dev/shm)",
+    "python.*-c.*import.*socket", "perl.*-e.*socket", "ruby.*-e.*socket"
+  ]
+}

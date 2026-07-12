@@ -1,0 +1,42 @@
+# Licensing
+
+This repository uses separate licenses for code and documentation.
+
+## Source code
+
+Unless a file states otherwise, original source code in this repository is
+licensed under the MIT License. See [LICENSE-CODE](LICENSE-CODE).
+
+This applies primarily to the original implementation under:
+
+- `self-healing-agents/src/`
+- source-backed configuration and deployment helpers under the module folders
+
+## Documentation and original diagrams
+
+Unless a file or caption states otherwise, original Markdown documentation and
+project-created diagrams are licensed under the Creative Commons Attribution
+4.0 International License (CC BY 4.0). See
+[LICENSE-DOCUMENTATION](LICENSE-DOCUMENTATION).
+
+Attribution should identify the project as:
+
+> Closed-Loop Cyber Resilience for Segmented IoT Networks Using Hybrid SOAR
+> and On-Device Self-Healing - Abdelrahman Elkady and project contributors.
+
+## Exclusions
+
+The following are not relicensed by this repository:
+
+- `paper/ieee-3scea-2026-accepted-paper.pdf`, which remains subject to its
+  authorship, conference-submission terms, and the copyright notice contained
+  in the manuscript;
+- third-party software, libraries, operating-system components, signatures,
+  rulesets, and datasets;
+- Fortinet, Cisco, Elastic, Docker, GitHub, EVE-NG, and other third-party
+  names, logos, interfaces, screenshots, and trademarks;
+- material quoted or adapted from cited publications; and
+- any file that contains its own copyright or license notice.
+
+No license in this repository grants permission to use third-party trademarks
+or to test systems without authorization.

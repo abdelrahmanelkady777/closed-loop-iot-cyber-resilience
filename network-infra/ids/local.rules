@@ -1,0 +1,22 @@
+# Final consolidated local ruleset for the isolated project cyber range.
+#
+# SIDs 1000011 and 1000013 preserve the signatures observed in the supplied
+# reconnaissance evidence. The remaining rules implement the lifecycle
+# coverage documented in the updated network configuration. Thresholds should
+# be calibrated against the final traffic baseline before any demonstration.
+
+alert tcp any any -> $HOME_NET any (msg:"LOCAL RECON Slow TCP SYN Scan"; flags:S; flow:stateless; threshold:type both, track by_src, count 12, seconds 60; classtype:attempted-recon; sid:1000011; rev:1;)
+alert tcp any any -> $HOME_NET [21,22,23,25,80,443,445,1883,2121,2222,2323,3306,5432,8080] (msg:"LOCAL RECON High-Risk Service Probe"; flags:S; flow:stateless; threshold:type both, track by_src, count 4, seconds 30; classtype:attempted-recon; sid:1000013; rev:1;)
+
+alert tcp any any -> $HOME_NET any (msg:"LAB Recon - TCP NULL scan"; flags:0; flow:stateless; classtype:attempted-recon; sid:1001002; rev:1;)
+alert tcp any any -> $HOME_NET any (msg:"LAB Recon - TCP Xmas scan"; flags:FPU; flow:stateless; classtype:attempted-recon; sid:1001003; rev:1;)
+alert icmp any any -> $HOME_NET any (msg:"LAB Recon - ICMP sweep"; itype:8; threshold:type both, track by_src, count 10, seconds 10; classtype:network-scan; sid:1001004; rev:1;)
+alert tcp any any -> $HOME_NET 22 (msg:"LAB Initial Access - SSH brute force pattern"; flags:S; flow:stateless; threshold:type both, track by_src, count 10, seconds 60; classtype:attempted-admin; sid:1001010; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB Web/API Probe - CGI path requested"; flow:to_server,established; http.uri; content:"/cgi-bin/"; nocase; classtype:web-application-attack; sid:1001011; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB Web/API Probe - Common admin/API path"; flow:to_server,established; http.uri; pcre:"/(admin|login|setup|config|api|debug)/Ui"; classtype:web-application-activity; sid:1001012; rev:1;)
+alert tcp any any -> $HOME_NET 1883 (msg:"LAB MQTT - Plaintext MQTT connection attempt"; flags:S; flow:stateless; threshold:type both, track by_src, count 5, seconds 60; classtype:policy-violation; sid:1001020; rev:1;)
+alert tcp $HOME_NET any -> 10.0.7.2 [21,22,23,80,139,445,3306,5432,8080] (msg:"LAB Lateral Movement - Access toward critical server services"; flags:S; flow:stateless; threshold:type both, track by_src, count 5, seconds 30; classtype:attempted-recon; sid:1001030; rev:1;)
+alert tcp $HOME_NET any -> !$HOME_NET any (msg:"LAB C2 - Repeated outbound external connections"; flags:S; flow:stateless; threshold:type both, track by_src, count 20, seconds 60; classtype:trojan-activity; sid:1001040; rev:1;)
+alert http $HOME_NET any -> !$HOME_NET any (msg:"LAB Exfiltration - Repeated HTTP POST outbound"; flow:to_server,established; http.method; content:"POST"; threshold:type both, track by_src, count 10, seconds 60; classtype:policy-violation; sid:1001041; rev:1;)
+alert tcp any any -> $HOME_NET any (msg:"LAB DoS - TCP SYN flood pattern"; flags:S; flow:stateless; threshold:type both, track by_dst, count 100, seconds 10; classtype:attempted-dos; sid:1001050; rev:1;)
+alert icmp any any -> $HOME_NET any (msg:"LAB DoS - ICMP flood pattern"; itype:8; threshold:type both, track by_dst, count 50, seconds 10; classtype:attempted-dos; sid:1001051; rev:1;)

@@ -1,0 +1,41 @@
+{
+  "monitored_files": {
+    "/etc/ssh/sshd_config": {"service": "ssh", "rotate": null, "restart": true, "description": "SSH server configuration"},
+    "/etc/vsftpd.conf": {"service": "vsftpd", "rotate": "vsftpd", "restart": true, "description": "vsftpd FTP server configuration"},
+    "/etc/apache2/apache2.conf": {"service": "apache2", "rotate": null, "restart": true, "description": "Apache2 main configuration"},
+    "/etc/apache2/ports.conf": {"service": "apache2", "rotate": null, "restart": true, "description": "Apache2 port binding configuration"},
+    "/etc/mysql/mariadb.conf.d/50-server.cnf": {"service": "mariadb", "rotate": "mariadb", "restart": true, "description": "MariaDB server configuration"},
+    "/etc/redis/redis.conf": {"service": "redis-server", "rotate": "redis", "restart": true, "description": "Redis server configuration"},
+    "/etc/mosquitto/mosquitto.conf": {"service": "mosquitto", "rotate": "mosquitto", "restart": true, "description": "Mosquitto MQTT broker configuration"},
+    "/etc/passwd": {"service": null, "rotate": null, "restart": false, "description": "System user accounts - alert only"},
+    "/etc/shadow": {"service": null, "rotate": null, "restart": false, "description": "System password hashes - alert only"},
+    "/opt/self_healing/decision_engine.py": {"service": null, "rotate": null, "restart": false, "description": "Decision engine - alert only"},
+    "/opt/self_healing/fim_agent.py": {"service": null, "rotate": null, "restart": false, "description": "FIM agent itself - alert only"},
+    "/opt/self_healing/cve_scanner_agent.py": {"service": null, "rotate": null, "restart": false, "description": "CVE scanner agent - alert only"},
+    "/opt/self_healing/trivy_scanner_agent.py": {"service": null, "rotate": null, "restart": false, "description": "Trivy scanner agent - alert only"},
+    "/opt/self_healing/service_port_map.py": {"service": null, "rotate": null, "restart": false, "description": "Service port map - alert only"}
+  },
+  "credential_targets": {
+    "vsftpd_user": "ftp",
+    "mariadb_socket": "/run/mysqld/mysqld.sock",
+    "mariadb_user": "root",
+    "mosquitto_password_file": "/etc/mosquitto/pwfile.example",
+    "mosquitto_user": "mqtt_user"
+  },
+  "file_ownership": {
+    "/etc/redis/redis.conf": ["redis", "redis"],
+    "/etc/mosquitto/mosquitto.conf": ["root", "root"],
+    "/etc/mysql/mariadb.conf.d/50-server.cnf": ["root", "root"],
+    "/etc/vsftpd.conf": ["root", "root"],
+    "/etc/ssh/sshd_config": ["root", "root"],
+    "/etc/apache2/apache2.conf": ["root", "root"],
+    "/etc/apache2/ports.conf": ["root", "root"],
+    "/etc/passwd": ["root", "root"],
+    "/etc/shadow": ["root", "shadow"],
+    "/opt/self_healing/decision_engine.py": ["root", "root"],
+    "/opt/self_healing/fim_agent.py": ["root", "root"],
+    "/opt/self_healing/cve_scanner_agent.py": ["root", "root"],
+    "/opt/self_healing/trivy_scanner_agent.py": ["root", "root"],
+    "/opt/self_healing/service_port_map.py": ["root", "root"]
+  }
+}

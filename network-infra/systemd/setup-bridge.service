@@ -1,0 +1,14 @@
+[Unit]
+Description=Setup transparent bridge for Suricata IDS
+After=network.target
+
+[Service]
+Type=oneshot
+Environment=INLINE_IFACE_A=ens4
+Environment=INLINE_IFACE_B=ens5
+Environment=BRIDGE_NAME=br0
+ExecStart=/usr/local/bin/setup-bridge.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

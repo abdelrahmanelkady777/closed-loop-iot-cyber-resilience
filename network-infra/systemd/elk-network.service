@@ -1,0 +1,12 @@
+[Unit]
+Description=ELK pnet1 Network Setup
+After=network.target zerotier-one.service
+Wants=zerotier-one.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/elk-network-setup.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

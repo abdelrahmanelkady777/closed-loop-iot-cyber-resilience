@@ -1,0 +1,44 @@
+{
+  "cve_scanner": {
+    "suite": "bookworm",
+    "only_fixed": true,
+    "command_timeout_seconds": 300,
+    "nvd_timeout_seconds": 20
+  },
+  "decision_engine": {
+    "max_attempts": 3,
+    "loop_interval_seconds": 3600,
+    "stale_hours": 48,
+    "processed_severities": ["CRITICAL", "HIGH", "MEDIUM"]
+  },
+  "trivy_scanner": {
+    "minimum_cve_year": 2015,
+    "valid_severities": ["MEDIUM", "HIGH", "CRITICAL"],
+    "require_nonzero_cvss": true
+  },
+  "bruteforce_monitor": {
+    "threshold": 5,
+    "window_minutes": 5,
+    "loop_interval_seconds": 60,
+    "block_schedule_hours": [1, 5, null]
+  },
+  "service_monitor": {
+    "max_attempts": 3,
+    "restart_wait_seconds": 5,
+    "loop_interval_seconds": 60,
+    "services": {
+      "ssh": {"port": 22, "protocol": "tcp", "description": "OpenSSH server - remote access"},
+      "vsftpd": {"port": 21, "protocol": "tcp", "description": "vsftpd FTP server"},
+      "apache2": {"port": 80, "protocol": "tcp", "description": "Apache2 web server"},
+      "mariadb": {"port": 3306, "protocol": "tcp", "description": "MariaDB database server"},
+      "redis-server": {"port": 6379, "protocol": "tcp", "description": "Redis in-memory data store"},
+      "mosquitto": {"port": 1883, "protocol": "tcp", "description": "Mosquitto MQTT broker"}
+    }
+  },
+  "telemetry": {
+    "interval_seconds": 15,
+    "batch_size": 20,
+    "timeout_seconds": 10,
+    "enable_network_counters": true
+  }
+}

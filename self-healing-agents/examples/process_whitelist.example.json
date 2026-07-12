@@ -1,0 +1,18 @@
+{
+  "generated_from": "sanitized supplied runtime whitelist",
+  "total_unique_processes": 12,
+  "processes": {
+    "entrypoint.sh": {"name": "entrypoint.sh", "exe": "/usr/bin/bash", "parent_name": ""},
+    "apache2": {"name": "apache2", "exe": "/usr/sbin/apache2", "parent_name": "entrypoint.sh"},
+    "sshd": {"name": "sshd", "exe": "/usr/sbin/sshd", "parent_name": "entrypoint.sh"},
+    "vsftpd": {"name": "vsftpd", "exe": "/usr/sbin/vsftpd", "parent_name": "entrypoint.sh"},
+    "mysqld_safe": {"name": "mysqld_safe", "exe": "/usr/bin/dash", "parent_name": "entrypoint.sh"},
+    "mariadbd": {"name": "mariadbd", "exe": "", "parent_name": "mysqld_safe"},
+    "logger": {"name": "logger", "exe": "/usr/bin/logger", "parent_name": "mysqld_safe"},
+    "mosquitto": {"name": "mosquitto", "exe": "", "parent_name": "entrypoint.sh"},
+    "zerotier-one": {"name": "zerotier-one", "exe": "/usr/sbin/zerotier-one", "parent_name": "entrypoint.sh"},
+    "tail": {"name": "tail", "exe": "/usr/bin/tail", "parent_name": "entrypoint.sh"},
+    "bash": {"name": "bash", "exe": "/usr/bin/bash", "parent_name": ""},
+    "python3": {"name": "python3", "exe": "/usr/bin/python3.11", "parent_name": "bash"}
+  }
+}

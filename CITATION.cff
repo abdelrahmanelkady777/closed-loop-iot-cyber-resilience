@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this implementation or its documentation, cite the associated IEEE 3SCEA 2026 paper."
+title: "Closed-Loop Cyber Resilience for Segmented IoT Networks Using Hybrid SOAR and On-Device Self-Healing"
+type: software
+authors:
+  - family-names: Elkady
+    given-names: Abdelrahman
+  - family-names: Abouelnour
+    given-names: Marwan
+  - family-names: Fakhry
+    given-names: Abdelrahman
+  - family-names: Adel
+    given-names: Mohamed
+  - family-names: Ahmed
+    given-names: Mariam
+  - family-names: Bayoumy
+    given-names: Youssef
+  - family-names: Michael
+    given-names: Marize
+  - family-names: Mohamed
+    given-names: Hanna
+  - family-names: Elsagheer
+    given-names: Samir A.
+version: 1.0.1
+date-released: 2026-07-12
+preferred-citation:
+  type: conference-paper
+  title: "Detecting and Mitigating IoT-Based Threats Through Automated Self-Healing Defenses"
+  conference:
+    name: "2026 IEEE International Conference on Smart, Secure and Connected Electrical and Automation Systems (3SCEA)"
+  year: 2026
+  notes: "Accepted and presented; IEEE publication metadata and DOI were not available when this repository was prepared."
