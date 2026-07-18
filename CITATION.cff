@@ -29,4 +29,5 @@ preferred-citation:
   conference:
     name: "2026 IEEE International Conference on Smart, Secure and Connected Electrical and Automation Systems (3SCEA)"
   year: 2026
-  notes: "Accepted and presented; IEEE publication metadata and DOI were not available when this repository was prepared."
+  url: "https://ieeexplore.ieee.org/document/11602931"
+  doi: "10.1109/3SCEA68071.2026.11602931"
