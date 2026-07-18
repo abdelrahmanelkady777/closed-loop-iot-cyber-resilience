@@ -26,6 +26,25 @@ date-released: 2026-07-12
 preferred-citation:
   type: conference-paper
   title: "Detecting and Mitigating IoT-Based Threats Through Automated Self-Healing Defenses"
+  authors:
+    - family-names: Elkady
+      given-names: Abdelrahman
+    - family-names: Abouelnour
+      given-names: Marwan
+    - family-names: Fakhry
+      given-names: Abdelrahman
+    - family-names: Adel
+      given-names: Mohamed
+    - family-names: Ahmed
+      given-names: Mariam
+    - family-names: Bayoumy
+      given-names: Youssef
+    - family-names: Michael
+      given-names: Marize
+    - family-names: Mohamed
+      given-names: Hanna
+    - family-names: Elsagheer
+      given-names: Samir A.
   conference:
     name: "2026 IEEE International Conference on Smart, Secure and Connected Electrical and Automation Systems (3SCEA)"
   year: 2026
