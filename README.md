@@ -1,6 +1,6 @@
 # Closed-Loop Cyber Resilience for Segmented IoT Networks
 
-Implementation repository for the graduation project **Closed-Loop Cyber Resilience for Segmented IoT Networks Using Hybrid SOAR and On-Device Self-Healing**. The associated paper, **“Detecting and Mitigating IoT-Based Threats Through Automated Self-Healing Defenses,”** was accepted and presented at IEEE 3SCEA 2026; it was not yet published in IEEE Xplore when this repository was prepared.
+Implementation repository for the graduation project **Closed-Loop Cyber Resilience for Segmented IoT Networks Using Hybrid SOAR and On-Device Self-Healing**. The associated paper, **"Detecting and Mitigating IoT-Based Threats Through Automated Self-Healing Defenses,"** was presented at IEEE 3SCEA 2026 and is published in [IEEE Xplore](https://ieeexplore.ieee.org/document/11602931).
 
 ## Abstract
 
@@ -149,4 +149,4 @@ Original code is licensed under the MIT License and original documentation/diagr
 
 ## Paper and citation
 
-The accepted manuscript is included at [paper/ieee-3scea-2026-accepted-paper.pdf](paper/ieee-3scea-2026-accepted-paper.pdf). Publication metadata and a DOI were not available at repository preparation time; update [CITATION.cff](CITATION.cff) when IEEE Xplore publishes the record.
+The accepted manuscript is included at [paper/ieee-3scea-2026-accepted-paper.pdf](https://github.com/abdelrahmanelkady777/closed-loop-iot-cyber-resilience/blob/main/paper/ieee-3scea-2026-accepted-paper.pdf). The published version is available on [IEEE Xplore](https://ieeexplore.ieee.org/document/11602931).
